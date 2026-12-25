@@ -1,0 +1,13 @@
+# alles Persönliche bleibt auf dem eigenen Rechner
+config.json
+avatar.jpg
+cache/
+frames/
+web/daten.json
+web/plan.js
+web/laender.json
+*.mp4
+*.zip
+export_*/
+node_modules/
+__pycache__/

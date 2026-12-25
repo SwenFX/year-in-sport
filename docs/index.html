@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dein Year in Sport als Video</title>
+<meta name="description" content="Prompt kopieren, in Claude Code oder Codex einfügen, Video aus deinem eigenen Strava-Export bekommen.">
+<style>
+@font-face{font-family:JB;src:url(jetbrains-mono-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:JB;src:url(jetbrains-mono-latin-800-normal.woff2);font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#05060A;color:#D5D8DF;font:400 16px/1.6 JB,ui-monospace,monospace}
+main{max-width:720px;margin:auto;padding:48px 20px 64px}
+h1{font-size:clamp(34px,9vw,64px);line-height:1.05;font-weight:800;color:#fff;margin:0 0 16px;letter-spacing:-.03em}
+h1 b{color:#FF6A2B}
+h2{font-size:18px;font-weight:800;color:#fff;margin:40px 0 8px}
+p{margin:0 0 12px}
+ol{padding-left:24px;margin:0}li{margin:0 0 10px}li::marker{color:#FF6A2B;font-weight:800}
+strong{color:#fff;font-weight:800}a{color:#FF8A55}
+button{width:100%;padding:18px;border:0;border-radius:6px;background:#FF6A2B;color:#120600;font:800 18px JB,monospace;cursor:pointer;margin:12px 0}
+button:hover{background:#FF8A55}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0F1118;border:1px solid #262A36;border-radius:6px;padding:16px;font:400 13px/1.6 JB,monospace;color:#B9BEC9;margin:0;max-height:420px;overflow:auto}
+.klein{font-size:13px;color:#9A9DA6}
+</style>
+</head>
+<body><main>
+<h1>Dein Jahr.<br><b>16 Sekunden.</b></h1>
+<p>Kopiere den Prompt, füge ihn in Claude Code oder Codex ein und du bekommst dein eigenes Year-in-Sport-Video: Karte, Zahlen, Highlight und Musik.</p>
+
+<h2>So geht's</h2>
+<ol>
+<li><strong>Strava-Export anfordern.</strong> Auf strava.com am Computer: Einstellungen, „Mein Konto“, „Konto herunterladen oder löschen“. Dort nur <strong>„Archiv anfordern“</strong> anklicken, nicht das Löschen. Der Link kommt per E-Mail, das kann ein paar Stunden dauern.</li>
+<li><strong>Prompt kopieren.</strong> Am besten am Computer, dort brauchst du ihn auch.</li>
+<li><strong>In Claude Code oder Codex einfügen.</strong> Es muss auf deinem Computer laufen und Dateien anlegen dürfen. Im normalen Chat im Browser oder am Handy klappt es nicht.</li>
+</ol>
+<button id="k" type="button">Prompt kopieren</button>
+<pre id="p" tabindex="0">Erstelle mir ein "Year in Sport"-Video aus meinem Strava-Export. Der fertige Code liegt hier: https://github.com/SwenFX/year-in-sport
+Benutze genau diesen Code und baue nichts neu, damit das Ergebnis so aussieht wie im Original. Sprich Deutsch mit mir und erkläre alles einfach.
+
+1. Frag mich zuerst in einer Nachricht nach: dem Pfad zu meinem Strava-Export (ZIP, meist im Ordner Downloads, Name export_*.zip), meinem Vornamen fürs Video, dem Jahr (Standard: 2026) und optional einem Foto von mir.
+2. Klone das Repo in einen neuen Ordner "year-in-sport" und lies die README.md. Ohne git: lade https://github.com/SwenFX/year-in-sport/archive/refs/heads/main.zip und entpacke es.
+3. Prüfe, ob Python 3.10+, Node 20+, ffmpeg und Google Chrome da sind. Fehlt etwas, sag mir, was du installieren willst, und warte auf mein Ja. Danach: pip install -r requirements.txt (bei Bedarf in einer venv) und npm ci.
+4. Lege mein Foto als avatar.jpg in den Ordner, falls ich eins genannt habe (JPG, Gesicht etwa mittig). Ohne Foto erscheint mein Anfangsbuchstabe.
+5. Starte: python jahr.py "<Export>" --jahr <Jahr> --name <NAME>
+   Meldet es ein unbekanntes Datumsformat, ergänze es in DATUMSFORMATE und starte neu.
+6. Öffne config.json. Ersetze HOME und TRIP 1 bis 4 anhand der Koordinaten durch echte Namen in Großbuchstaben, zum Beispiel "BRAČ, CROATIA" oder "LAKE CONSTANCE" (höchstens 26 Zeichen, Heimat nur als Stadt und Land). Trage bei "orte" je Eintrag 2 bis 4 bekannte Städte aus der Nähe ein, im Format ["SPLIT", 43.508, 16.44] (Breite, Länge). Zeig mir die Namen und die Liste der längsten Strecken und frag, welche mein Highlight sein soll.
+7. Trage mein Highlight ein (highlight.id und highlight.titel, höchstens 26 Zeichen) und starte python jahr.py ohne weitere Angaben.
+8. Starte: node render.mjs bilder 2,7,9,12.5,14.8 und sieh dir die Bilder im Ordner frames an. Stimmen Namen, Strecken und Zahlen? Überlappt etwas? Korrigiere es über config.json.
+9. Starte: node render.mjs video. Das Ergebnis heißt year-in-sport.mp4. Zeig mir, wo es liegt, und nenn mir Kilometer, Aktivitäten und aktive Tage.
+
+Regeln: Meine Daten bleiben auf meinem Rechner. Lade nichts hoch und veröffentliche nichts. Lies aus dem Export nur activities.csv und den Ordner activities. Lass die Privatzone eingeschaltet, außer ich will es ausdrücklich anders. Erfinde keine Werte.</pre>
+
+<h2>Gut zu wissen</h2>
+<p>Dein Export bleibt auf deinem Rechner. Dein KI-Assistent sieht aber, was er beim Arbeiten liest, zum Beispiel Namen und Koordinaten deiner Touren.</p>
+<p>Rund um Orte, an denen du oft startest, werden 500 m Strecke ausgeblendet. Schau dir das Video trotzdem an, bevor du es postest: Die Gegend bleibt erkennbar.</p>
+<p>Es zählt, was bis zum Export auf Strava war. Orte, Zahlen und Highlight kommen aus deinen Daten, der Look bleibt gleich.</p>
+<p class="klein">Code: <a href="https://github.com/SwenFX/year-in-sport">github.com/SwenFX/year-in-sport</a>. Inoffizielles Fanprojekt, keine Verbindung zu Strava.</p>
+</main>
+<script>
+const k = document.getElementById('k'), p = document.getElementById('p');
+k.onclick = async () => {
+  try { await navigator.clipboard.writeText(p.textContent); k.textContent = 'Kopiert. Jetzt einfügen!'; }
+  catch { getSelection().selectAllChildren(p); k.textContent = 'Markiert: jetzt Strg+C oder Kopieren drücken'; }
+  setTimeout(() => k.textContent = 'Prompt kopieren', 4000);
+};
+</script>
+</body></html>
